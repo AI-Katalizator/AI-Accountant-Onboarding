@@ -11,8 +11,8 @@
 | organization.inn / kpp / ogrn | Реквизиты | Спрашиваем; ИНН проверяем по контрольной цифре |
 | organization.ref_guid | Ссылка на организацию в 1С | Находим через OData по ИНН |
 | onec.database_name / database_status | Имя базы; рабочая или копия | Спрашиваем. Первый запуск — только на копии |
-| onec.web_publication_url_host | Адрес публикации, как он открывается в браузере | Спрашиваем (например http://localhost:8081/base) |
-| onec.web_publication_url_n8n / odata_base_url | То же, но изнутри Docker | Вычисляем: localhost → host.docker.internal; + /odata/standard.odata |
+| onec.web_publication_url_host | Адрес публикации, как он открывается в браузере | Спрашиваем (например <адрес_сервера>/base) |
+| onec.web_publication_url_n8n / odata_base_url | То же, но изнутри Docker | Вычисляем: адрес, который укажет IT-специалист; + /odata/standard.odata |
 | onec.http_credential_name | Название записи с логином AI в n8n | Предлагаем «1С — AI» |
 | onec.mcp_base_url / mcp_channel | Для MCP 1С (на будущее, банк-касса) | Необязательно, по умолчанию пусто |
 | onec.nomenclature_placeholder | Номенклатура-заглушка «Оплата по счёту» | Находим через OData, иначе просим создать |

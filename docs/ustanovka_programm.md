@@ -8,9 +8,9 @@
 - Проверка: `docker info` без ошибок.
 
 ## Ollama
-- https://ollama.com/download → установить. Проверка: http://localhost:11434 отвечает «Ollama is running».
+- https://ollama.com/download → установить. Проверка: по адресу, который укажет IT-специалист, сервис отвечает «Ollama is running».
 - Модель: `ollama pull qwen2.5vl:7b` и `ollama create qwen2.5vl:7b-16k -f ollama/Modelfile.qwen2.5vl-7b-16k`.
-- Docker ходит к Ollama по адресу `host.docker.internal:11434`. На Windows Ollama слушает только localhost — с Docker Desktop это работает; если docreader не видит модель, задать переменную среды OLLAMA_HOST=0.0.0.0 и перезапустить Ollama (с разрешения клиента).
+- Docker ходит к Ollama по адресу, который укажет IT-специалист. На Windows Ollama слушает только локальный адрес машины — с Docker Desktop это работает; если docreader не видит модель, задать переменную среды OLLAMA_HOST=0.0.0.0 и перезапустить Ollama (с разрешения клиента).
 
 ## n8n и docreader
 - Папка `~/ai-accountant/` (Windows: `C:\Users\<имя>\ai-accountant\`) = содержимое `docker/` пакета.

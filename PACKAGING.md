@@ -6,14 +6,14 @@
 - `n8n-extras/` — своя нода Safe File Move (local-nodes) и образец `nodes/package.json` с `@prokodo/n8n-nodes-pdf-toolkit@0.1.2`; ставятся в том `N8N_DATA_DIR`, не в образ.
 - `ollama/` — Modelfile `qwen2.5vl:7b-16k`.
 - `helpers/` — check_env (sh/ps1), check_odata, validate_profile, selfcheck.
-- `profile/` — шаблон профиля и описание полей; `docs/` — 1С/OData, DaData, установка программ, путь клиента, боевой состав n8n.
+- `profile/` — шаблон профиля и описание полей; `docs/` — 1С/OData, установка программ, боевой состав n8n.
 
 ## Что получает клиент
-Рабочую среду в своём контуре: n8n 2.39.5 (:5678, xlsx через `NODE_FUNCTION_ALLOW_EXTERNAL`, без Execute Command), docreader 0.2.x (:8011), Ollama с моделью, ноды Safe File Move + PDF Toolkit, папки документов, `profile.json` без секретов на диске, отчёт самопроверки. Установку ведёт ассистент вместе с клиентом — это часть продукта.
+Рабочую среду в своём контуре: n8n 2.39.5 (порт по умолчанию из официальной документации компонента, xlsx через `NODE_FUNCTION_ALLOW_EXTERNAL`, без Execute Command), docreader 0.2.x (порт по умолчанию из официальной документации компонента), Ollama с моделью, ноды Safe File Move + PDF Toolkit, папки документов, `profile.json` без секретов на диске, отчёт самопроверки. Установку ведёт ассистент вместе с клиентом — это часть продукта.
 
 ## Что проверено
-- 28.10.2026, Mac Виктории, тестовый стек `~/ai-accountant-test/` (порты 5679/8012): образ n8n собран без npm, docreader health ok, n8n HTTP 200, Ollama и модель доступны. Боевой n8n_1 не трогали.
-- box: validate_profile.py (профиль ИВЕНТ), check_odata.py (имитация 1С); 05.11 — сверка compose/.env/Dockerfile со SKILL, чистка `._*`, сборка архива.
+- 28.10.2026, Mac, тестовый стек `~/ai-accountant-test/`: образ n8n собран без npm, docreader health ok, n8n HTTP 200, Ollama и модель доступны. Рабочий n8n не трогали.
+- box: validate_profile.py (тестовый профиль), check_odata.py (имитация 1С); 05.11 — сверка compose/.env/Dockerfile со SKILL, чистка `._*`, сборка архива.
 
 ## Что НЕ входит
 - Сценарии учёта (поступление, Банк-Касса и т.д.) и перенос профиля в workflow «Профиль Организации» — это установщик купленного сценария (следующий контур).
